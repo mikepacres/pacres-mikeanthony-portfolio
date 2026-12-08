@@ -1,225 +1,267 @@
-let allProjects = [];
-let selectedCategory = "All";
+document.addEventListener("DOMContentLoaded", () => {
+  const statusBanner = document.getElementById("status-banner");
+  const sections = document.querySelectorAll("main section");
 
-// 1. Fetch and load JSON data
-async function loadPortfolio() {
-  const loadingEl = document.getElementById("loading-state");
-  const errorEl = document.getElementById("error-state");
-  const contentEl = document.getElementById("portfolio-content");
+  let allProjects = [];
+  let activeCategory = "All";
+  let searchQuery = "";
 
-  try {
-    const response = await fetch("data/portfolio.json");
-
-    if (!response.ok) {
-      throw new Error(`Could not load portfolio.json (Status: ${response.status})`);
-    }
-
-    const data = await response.json();
-
-    renderHeroAndAbout(data.personalInfo);
-    renderSkills(data.skills);
-    renderEducation(data.education);
-    renderContact(data.personalInfo.contact, data.socialLinks, data.personalInfo.footer);
-
-    allProjects = data.projects;
-    renderFilterButtons(allProjects);
-    renderProjects(allProjects);
-
-    loadingEl.hidden = true;
-    contentEl.hidden = false;
-  } catch (error) {
-    loadingEl.hidden = true;
-    errorEl.hidden = false;
-    errorEl.textContent = `Error loading portfolio: ${error.message}`;
-  }
-}
-
-// 2. Render Hero, Brand, and About Me
-function renderHeroAndAbout(info) {
-  document.getElementById("nav-brand").textContent = info.name;
-  document.getElementById("hero-role").textContent = info.role;
-  document.getElementById("hero-name").textContent = info.name;
-  document.getElementById("hero-tagline").textContent = info.tagline;
-
-  const heroImg = document.getElementById("hero-image");
-  heroImg.src = info.profileImage;
-  heroImg.alt = info.profileAlt;
-
-  const cta = document.getElementById("hero-cta");
-  cta.textContent = info.ctaText;
-  cta.href = info.ctaLink;
-
-  const aboutContainer = document.getElementById("about-container");
-  const aboutItems = [
-    { title: "Introduction", text: info.about.introduction },
-    { title: "Background", text: info.about.background },
-    { title: "Interests", text: info.about.interests },
-    { title: "Goals", text: info.about.goals }
-  ];
-
-  aboutContainer.innerHTML = "";
-  aboutItems.forEach((item) => {
-    const article = document.createElement("article");
-    article.className = "card";
-    article.innerHTML = `<h3>${item.title}</h3><p>${item.text}</p>`;
-    aboutContainer.appendChild(article);
-  });
-}
-
-// 3. Render Skills Array
-function renderSkills(skills) {
-  const container = document.getElementById("skills-container");
-  container.innerHTML = "";
-
-  skills.forEach((group) => {
-    const article = document.createElement("article");
-    article.className = "card";
-
-    const listItems = group.items
-        .map((skill) => `<li class="tag">${skill}</li>`)
-        .join("");
-
-    article.innerHTML = `
-      <h3>${group.category}</h3>
-      <ul class="tag-list">${listItems}</ul>
-    `;
-    container.appendChild(article);
-  });
-}
-
-// 4. Render Education Array
-function renderEducation(educationList) {
-  const container = document.getElementById("education-container");
-  container.innerHTML = "";
-
-  educationList.forEach((edu) => {
-    const article = document.createElement("article");
-    article.className = "card";
-    article.innerHTML = `
-      <h3>${edu.program}</h3>
-      <p><strong>${edu.institution}</strong> • ${edu.period}</p>
-      <p>${edu.description}</p>
-    `;
-    container.appendChild(article);
-  });
-}
-
-// 5. Render Projects Array
-function renderProjects(projects) {
-  const container = document.getElementById("projects-container");
-  container.innerHTML = "";
-
-  if (projects.length === 0) {
-    container.innerHTML = "<p>No matching projects found.</p>";
-    return;
+  // Theme Toggle
+  const themeToggle = document.getElementById("theme-toggle");
+  const savedTheme = localStorage.getItem("portfolio-theme");
+  if (savedTheme === "light") {
+    document.body.classList.add("light-theme");
+    themeToggle.textContent = "Dark Mode";
   }
 
-  projects.forEach((project) => {
-    const article = document.createElement("article");
-    article.className = "card";
-
-    const techTags = project.technologies
-        .map((tech) => `<li class="tag">${tech}</li>`)
-        .join("");
-
-    article.innerHTML = `
-      <img src="${project.image}" alt="${project.imageAlt}" />
-      <h3>${project.title}</h3>
-      <p>${project.description}</p>
-      <ul class="tag-list">${techTags}</ul>
-      <a href="${project.link}" target="_blank" rel="noopener noreferrer">View Project →</a>
-    `;
-    container.appendChild(article);
-  });
-}
-
-// 6. Render Contact & Social Links Array
-function renderContact(contact, socialLinks, footer) {
-  const emailLink = document.getElementById("contact-email");
-  emailLink.textContent = contact.email;
-  emailLink.href = `mailto:${contact.email}`;
-
-  const socialContainer = document.getElementById("social-links-container");
-  socialContainer.innerHTML = "";
-
-  socialLinks.forEach((social) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<a href="${social.url}" target="_blank" rel="noopener noreferrer">${social.platform}</a>`;
-    socialContainer.appendChild(li);
+  themeToggle?.addEventListener("click", () => {
+    const isLight = document.body.classList.toggle("light-theme");
+    themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
+    localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
   });
 
-  document.getElementById("footer-text").textContent = footer.copyright;
-}
-
-// Interactive Feature 1 & 2: Project Category Filter + Search
-function renderFilterButtons(projects) {
-  const filterGroup = document.getElementById("filter-buttons");
-  const categories = ["All", ...new Set(projects.map((p) => p.category))];
-
-  filterGroup.innerHTML = "";
-  categories.forEach((category) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = category === selectedCategory ? "filter-btn active" : "filter-btn";
-    btn.textContent = category;
-
-    btn.addEventListener("click", () => {
-      selectedCategory = category;
-      renderFilterButtons(allProjects);
-      applyProjectFilters();
-    });
-
-    filterGroup.appendChild(btn);
-  });
-}
-
-function applyProjectFilters() {
-  const query = document.getElementById("project-search").value.toLowerCase().trim();
-
-  const filtered = allProjects.filter((project) => {
-    const matchesCategory =
-        selectedCategory === "All" || project.category === selectedCategory;
-    const matchesSearch =
-        project.title.toLowerCase().includes(query) ||
-        project.description.toLowerCase().includes(query);
-
-    return matchesCategory && matchesSearch;
-  });
-
-  renderProjects(filtered);
-}
-
-// Set up all UI event listeners
-function setupInteractions() {
-  // Interactive Feature 2: Search input
-  document.getElementById("project-search").addEventListener("input", applyProjectFilters);
-
-  // Interactive Feature 3: Dark / Light Theme Toggle
-  const themeBtn = document.getElementById("theme-toggle");
-  themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light-mode");
-    const isLight = document.body.classList.contains("light-mode");
-    themeBtn.textContent = isLight ? "Dark Mode" : "Light Mode";
-  });
-
-  // Interactive Feature 4: Mobile Navigation Toggle
-  const menuBtn = document.getElementById("menu-toggle");
+  // Mobile Menu Toggle
+  const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
-  menuBtn.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+  menuToggle?.addEventListener("click", () => {
+    const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!expanded));
+    navLinks?.classList.toggle("open");
   });
 
-  // Interactive Feature 5: Back to Top Button
-  const topBtn = document.getElementById("back-to-top");
-  window.addEventListener("scroll", () => {
-    topBtn.hidden = window.scrollY < 250;
+  navLinks?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle?.setAttribute("aria-expanded", "false");
+    });
   });
 
-  topBtn.addEventListener("click", () => {
+  // Back to Top
+  document.getElementById("back-to-top")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-}
 
-setupInteractions();
-loadPortfolio();
+  // Fetch Portfolio Data
+  fetch("data/portfolio.json")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} while loading data/portfolio.json`);
+      }
+      return response.json();
+    })
+    .then((data) => {
+      renderPortfolio(data);
+      statusBanner?.classList.add("hidden");
+      sections.forEach((sec) => sec.classList.remove("hidden"));
+    })
+    .catch((err) => {
+      console.error("Portfolio load error:", err);
+      if (statusBanner) {
+        statusBanner.textContent = `Error loading portfolio: ${err.message}`;
+        statusBanner.classList.add("error");
+      }
+    });
+
+  function renderPortfolio(data) {
+    const info = data?.personalInfo || {};
+
+    // Hero & Nav
+    const fullName = info.fullName || "Portfolio";
+    document.title = `${fullName} | Portfolio`;
+    setText("nav-brand", fullName);
+    setText("hero-name", fullName);
+    setText("hero-role", info.role || "");
+    setText("hero-tagline", info.tagline || "");
+
+    const cta = document.getElementById("hero-cta");
+    if (cta) {
+      cta.textContent = info.ctaText || "Explore Projects";
+      cta.href = info.ctaLink || "#projects";
+    }
+
+    const profileImg = document.getElementById("profile-image");
+    if (profileImg && info.profileImage) {
+      profileImg.src = info.profileImage;
+      profileImg.alt = info.profileAlt || fullName;
+    }
+
+    // About
+    const aboutContainer = document.getElementById("about-content");
+    if (aboutContainer) {
+      const paragraphs = Array.isArray(info.about) ? info.about : [];
+      aboutContainer.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+    }
+
+    // Skills
+    const skillsGrid = document.getElementById("skills-grid");
+    if (skillsGrid && Array.isArray(data?.skills)) {
+      skillsGrid.innerHTML = data.skills
+        .map(
+          (group) => `
+          <article class="card">
+            <h3>${escapeHtml(group.category || "Skills")}</h3>
+            <ul class="tag-list">
+              ${(group.items || []).map((item) => `<li class="tag">${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Projects & Filters
+    allProjects = Array.isArray(data?.projects) ? data.projects : [];
+    setupCategoryFilters(allProjects);
+    renderProjects();
+
+    document.getElementById("project-search")?.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProjects();
+    });
+
+    // Education
+    const eduList = document.getElementById("education-list");
+    if (eduList && Array.isArray(data?.education)) {
+      eduList.innerHTML = data.education
+        .map(
+          (edu) => `
+          <article class="card">
+            <h3>${escapeHtml(edu.degree || "")}</h3>
+            <p class="muted">${escapeHtml(edu.institution || "")} • ${escapeHtml(edu.location || "")} (${escapeHtml(edu.period || "")})</p>
+            <ul class="bullet-list">
+              ${(edu.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Contact & Footer (supports either info.email or data.contact.email)
+    const email = info.email || data?.contact?.email || "";
+    const emailEl = document.getElementById("contact-email");
+    if (emailEl) {
+      emailEl.textContent = email || "Not provided";
+      emailEl.href = email ? `mailto:${email}` : "#";
+    }
+
+    setText("contact-location", info.location || data?.contact?.location || "");
+    setText("footer-copyright", info.copyright || `© 2026 ${fullName}`);
+
+    const socialContainer = document.getElementById("social-links");
+    if (socialContainer && Array.isArray(data?.socialLinks)) {
+      socialContainer.innerHTML = data.socialLinks
+        .map(
+          (link) => `
+          <a class="btn btn-secondary" href="${escapeHtml(link.url || "#")}" target="_blank" rel="noopener noreferrer">
+            ${escapeHtml(link.platform || "Link")}
+          </a>
+        `
+        )
+        .join("");
+    }
+  }
+
+  function setupCategoryFilters(projects) {
+    const filterContainer = document.getElementById("category-filters");
+    if (!filterContainer) return;
+
+    const categories = ["All", ...new Set(projects.map((p) => p.category).filter(Boolean))];
+    filterContainer.innerHTML = categories
+      .map(
+        (cat) => `
+        <button
+          type="button"
+          class="filter-btn ${cat === activeCategory ? "active" : ""}"
+          data-category="${escapeHtml(cat)}"
+        >
+          ${escapeHtml(cat)}
+        </button>
+      `
+      )
+      .join("");
+
+    filterContainer.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category || "All";
+        filterContainer.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects();
+      });
+    });
+  }
+
+  function renderProjects() {
+    const projectsGrid = document.getElementById("projects-grid");
+    if (!projectsGrid) return;
+
+    const filtered = allProjects.filter((project) => {
+      const matchesCategory = activeCategory === "All" || project.category === activeCategory;
+      const haystack = [
+        project.title,
+        project.description,
+        project.category,
+        ...(project.technologies || [])
+      ]
+        .join(" ")
+        .toLowerCase();
+      const matchesSearch = !searchQuery || haystack.includes(searchQuery);
+      return matchesCategory && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+      projectsGrid.innerHTML = `<p class="muted">No matching projects found.</p>`;
+      return;
+    }
+
+    projectsGrid.innerHTML = filtered
+      .map(
+        (project) => `
+        <article class="card project-card">
+          ${
+            project.image
+              ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt || project.title || "")}" class="project-img" onerror="this.style.display='none'" />`
+              : ""
+          }
+          <div class="project-meta">
+            <span class="badge">${escapeHtml(project.category || "Project")}</span>
+            <span class="muted">${escapeHtml(project.year || "")}</span>
+          </div>
+          <h3>${escapeHtml(project.title || "")}</h3>
+          <p>${escapeHtml(project.description || "")}</p>
+          <ul class="tag-list">
+            ${(project.technologies || []).map((t) => `<li class="tag">${escapeHtml(t)}</li>`).join("")}
+          </ul>
+          <div class="project-links">
+            ${
+              project.liveUrl && project.liveUrl !== "#"
+                ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live Demo</a>`
+                : ""
+            }
+            ${
+              project.repoUrl && project.repoUrl !== "#"
+                ? `<a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">Source Code</a>`
+                : ""
+            }
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+});

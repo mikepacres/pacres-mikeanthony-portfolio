@@ -1,0 +1,78 @@
+{
+  "personalInfo": {
+    "fullName": "Mike Anthony B. Pacres",
+    "role": "BSIT Student, Animator & Web Developer",
+    "tagline": "Blending traditional keyframe motion, visual storytelling, and clean front-end engineering.",
+    "profileImage": "images/profile.jpg",
+    "profileAlt": "Portrait of Mike Anthony B. Pacres",
+    "ctaText": "Explore Projects",
+    "ctaLink": "#projects",
+    "about": [
+      "I am a Bachelor of Science in Information Technology student at Caraga State University with a strong interest in traditional drawing, character art, and animation.",
+      "I enjoy combining structured web development and problem-solving with visual design, creating responsive interfaces and interactive tools."
+    ],
+    "email": "mike.pacres@example.com",
+    "copyright": "Copyright 2026 Mike Anthony B. Pacres. All rights reserved."
+  },
+  "socialLinks": [
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/yourusername"
+    },
+    {
+      "platform": "LinkedIn",
+      "url": "https://linkedin.com/in/yourusername"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Web & Programming",
+      "items": ["HTML5 & CSS3", "Vanilla JavaScript", "PHP & SQL"]
+    },
+    {
+      "category": "Animation & Visual Art",
+      "items": ["Keyframe Pose Sequences", "Character Turnarounds", "Charcoal & Pencil Sketching"]
+    },
+    {
+      "category": "Tools & Workflow",
+      "items": ["Git & GitHub", "VS Code / JetBrains IDEs", "Cisco Packet Tracer"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University",
+      "program": "Bachelor of Science in Information Technology",
+      "period": "2025 - Present",
+      "description": "Coursework covering web development, database systems, networking, and software fundamentals."
+    }
+  ],
+  "projects": [
+    {
+      "title": "JSON Portfolio Engine",
+      "description": "A dynamic portfolio web app that fetches structured JSON data and renders sections using vanilla JavaScript.",
+      "category": "Web",
+      "image": "images/project1.jpg",
+      "alt": "Preview of JSON Portfolio Engine interface",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "JSON"],
+      "link": "https://github.com/yourusername"
+    },
+    {
+      "title": "Keyframe & Pose Study Reel",
+      "description": "Traditional pencil and charcoal pose sequences exploring weight, timing, and character line of action.",
+      "category": "Art",
+      "image": "images/project2.jpg",
+      "alt": "Traditional animation pose sequence sheet",
+      "technologies": ["Traditional Media", "Keyframe Timing", "Character Design"],
+      "link": "https://github.com/yourusername"
+    },
+    {
+      "title": "Student Records & CRUD Lab",
+      "description": "Academic web application and database exercise focused on structured data management and clean UI states.",
+      "category": "Web",
+      "image": "images/project3.jpg",
+      "alt": "Student records interface layout",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "SQL"],
+      "link": "https://github.com/yourusername"
+    }
+  ]
+}

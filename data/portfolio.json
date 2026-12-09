@@ -1,7 +1,7 @@
 {
   "personalInfo": {
     "fullName": "Mike Anthony B. Pacres",
-    "role": "BSIT Student, 2D Animator & Web Developer",
+    "role": "BSIT Student",
     "tagline": "Blending traditional keyframe motion, visual storytelling, and clean front-end engineering.",
     "profileImage": "images/profile.jpg",
     "profileAlt": "Portrait of Mike Anthony B. Pacres",
@@ -11,7 +11,7 @@
       "I am a Bachelor of Science in Information Technology student at Caraga State University Main Campus with a strong focus on 2D animation, character design, and full-stack web development.",
       "I enjoy bridging artistic craft and structured software engineering—building responsive web applications, RESTful APIs, and expressive hand-drawn animation sequences."
     ],
-    "email": "mike.pacres@example.com",
+    "email": "mikepacres2007@gmail.com",
     "location": "Butuan City, Agusan del Norte, Philippines",
     "copyright": "© 2026 Mike Anthony B. Pacres. All rights reserved."
   },
@@ -35,8 +35,8 @@
       "items": ["PostgreSQL", "MySQL", "Cisco Packet Tracer", "Static & OSPF Routing", "VLANs & DHCP"]
     },
     {
-      "category": "Animation & Visual Arts",
-      "items": ["2D Keyframe Animation", "Character Turnarounds", "Charcoal Portraiture", "Storyboarding"]
+      "category": "Visual Arts",
+      "items": ["Charcoal Portraiture"]
     },
     {
       "category": "Tools & Workflow",

@@ -54,53 +54,32 @@
 
 
   
-  "projects": [
+"projects": [
     {
-      "title": "Dynamic Personal Portfolio Website",
-      "category": "Web Development",
-      "year": "2026",
-      "description": "A responsive, data-driven portfolio built with semantic HTML, custom CSS variables, and asynchronous JavaScript fetching structured JSON content.",
-      "technologies": ["HTML5", "CSS3", "JavaScript", "JSON", "GitHub Pages"],
+      "title": "Interactive Web Calculator",
+      "description": "A clean, responsive calculator built with HTML, CSS, and JavaScript that handles basic arithmetic, clear/reset states, and everyday calculation tasks smoothly.",
+      "technologies": ["HTML5", "CSS3", "JavaScript"],
+      "image": "images/project-calculator.jpg",
+      "imageAlt": "Interface of the Interactive Web Calculator project",
+      "link": "#"
+    },
+    {
+      "title": "Responsive Navigation Bar",
+      "description": "A flexible navigation header designed with semantic markup, clean styling, and a mobile toggle menu so users can move between sections easily across screen sizes.",
+      "technologies": ["HTML5", "CSS3", "JavaScript"],
+      "image": "images/project-navbar.jpg",
+      "imageAlt": "Responsive Navigation Bar layout on desktop and mobile views",
+      "link": "#"
+    },
+    {
+      "title": "JSON-Driven Personal Portfolio Website",
+      "description": "A multi-section portfolio website that loads profile, skills, project, and education data from portfolio.json with live search, technology filters, and theme switching.",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "JSON"],
       "image": "images/project-portfolio.jpg",
-      "imageAlt": "Screenshot of Dynamic Personal Portfolio Website",
-      "liveUrl": "https://mikepacres.github.io/pacres-mikeanthony-portfolio/",
-      "repoUrl": "https://github.com/mikepacres/pacres-mikeanthony-portfolio"
-    },
-    {
-      "title": "Student Records PHP CRUD API & Viewer",
-      "category": "Web Development",
-      "year": "2026",
-      "description": "A full CRUD web application powered by PHP PDO and PostgreSQL/MySQL with a responsive front-end interface for managing academic records.",
-      "technologies": ["PHP", "PDO", "PostgreSQL", "JavaScript", "REST API"],
-      "image": "images/project-crud.jpg",
-      "imageAlt": "Student Records Viewer web interface",
-      "liveUrl": "#",
-      "repoUrl": "https://github.com/mikepacres"
-    },
-    {
-      "title": "Enterprise Campus Network Simulation",
-      "category": "Networking",
-      "year": "2026",
-      "description": "Multi-router network topology engineered in Cisco Packet Tracer featuring inter-VLAN routing, OSPF dynamic routing, and centralized DHCP relay.",
-      "technologies": ["Cisco Packet Tracer", "OSPF", "VLAN", "Router-on-a-Stick", "DHCP"],
-      "image": "images/project-network.jpg",
-      "imageAlt": "Cisco Packet Tracer network topology diagram",
-      "liveUrl": "#",
-      "repoUrl": "https://github.com/mikepacres"
-    },
-    {
-      "title": "2D Keyframe Action & Character Turnarounds",
-      "category": "Animation",
-      "year": "2026",
-      "description": "Hand-drawn keyframe pose sequences, anatomical turnaround sheets, and traditional charcoal studies focused on dynamic motion and expression.",
-      "technologies": ["2D Animation", "Keyframe Choreography", "Character Design", "Charcoal"],
-      "image": "images/project-animation.jpg",
-      "imageAlt": "Character turnaround and keyframe animation sheet",
-      "liveUrl": "#",
-      "repoUrl": "https://github.com/mikepacres"
+      "imageAlt": "Screenshot of the JSON-Driven Personal Portfolio Website",
+      "link": "#"
     }
   ],
-
 
   
   "education": [

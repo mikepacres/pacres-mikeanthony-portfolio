@@ -82,16 +82,14 @@
   ],
 
   
-  "education": [
+ "education": [
     {
-      "degree": "Bachelor of Science in Information Technology",
-      "institution": "Caraga State University - Main Campus",
-      "location": "Ampayon, Butuan City",
-      "period": "2025 – Present",
-      "highlights": [
-        "Coursework in Web & API Development (IT 110), Computer Networking (IT 105), and Database Management Systems.",
-        "Active contributor to collaborative multimedia advocacy projects and software engineering labs."
-      ]
+      "institution": "Caraga State University",
+      "years": "2025 - Present",
+      "program": "Bachelor of Science in Information Technology",
+      "description": "Studying core computing subjects, web fundamentals, and structured problem-solving at Caraga State University while building hands-on projects."
+    }
+  ],
     }
   ]
 }

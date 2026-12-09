@@ -7,14 +7,19 @@
     "profileAlt": "Portrait of Mike Anthony B. Pacres",
     "ctaText": "Explore Projects",
     "ctaLink": "#projects",
-    "about": [
-      "I am a Bachelor of Science in Information Technology student at Caraga State University Main Campus with a strong focus on 2D animation, character design, and full-stack web development.",
-      "I enjoy bridging artistic craft and structured software engineering—building responsive web applications, RESTful APIs, and expressive hand-drawn animation sequences."
+   "about": [
+      "I am a Bachelor of Science in Information Technology student at Caraga State University Main Campus who enjoys building practical, clean, and user-friendly digital solutions.",
+      "Outside of regular coursework, I spend time exploring front-end web layouts, organizing databases, and practicing network setups while learning how different technical pieces connect in real-world projects.",
+      "My goal is to keep sharpening my development and problem-solving skills so I can build reliable web applications and grow into a well-rounded IT professional."
     ],
+    
     "email": "mikepacres2007@gmail.com",
     "location": "Butuan City, Agusan del Norte, Philippines",
     "copyright": "© 2026 Mike Anthony B. Pacres. All rights reserved."
   },
+
+
+  
   "socialLinks": [
     {
       "platform": "GitHub",
@@ -25,6 +30,9 @@
       "url": "https://mikepacres.github.io/pacres-mikeanthony-portfolio/"
     }
   ],
+
+
+  
   "skills": [
     {
       "category": "Web Development",
@@ -43,6 +51,9 @@
       "items": ["Git & GitHub", "JetBrains WebStorm", "DataGrip", "pgAdmin 4"]
     }
   ],
+
+
+  
   "projects": [
     {
       "title": "Dynamic Personal Portfolio Website",
@@ -89,6 +100,9 @@
       "repoUrl": "https://github.com/mikepacres"
     }
   ],
+
+
+  
   "education": [
     {
       "degree": "Bachelor of Science in Information Technology",

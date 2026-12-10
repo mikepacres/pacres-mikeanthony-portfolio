@@ -1,267 +1,543 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const statusBanner = document.getElementById("status-banner");
-  const sections = document.querySelectorAll("main section");
+/* 1. Load data from data/portfolio.json
+   2. Display each section on the page
+   3. Handle buttons, search, filters, and theme switching */
 
-  let allProjects = [];
-  let activeCategory = "All";
-  let searchQuery = "";
+const DATA_URL = "data/portfolio.json";
 
-  // Theme Toggle
-  const themeToggle = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("portfolio-theme");
-  if (savedTheme === "light") {
-    document.body.classList.add("light-theme");
-    themeToggle.textContent = "Dark Mode";
+// Main page areas
+const loadingState = document.getElementById("loadingState");
+const errorState = document.getElementById("errorState");
+const errorMessage = document.getElementById("errorMessage");
+const mainContent = document.getElementById("main");
+
+// Saved projects list and active filter button
+let allProjects = [];
+let activeFilter = "All";
+
+// Helper function to create an HTML element with optional class and text
+function makeEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) {
+    el.className = className;
+  }
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+  return el;
+}
+
+/*  1. FETCH PORTFOLIO DATA */
+async function loadPortfolio() {
+  showLoading();
+
+  try {
+    const response = await fetch(DATA_URL, { cache: "no-cache" });
+
+    if (!response.ok) {
+      throw new Error("Could not load portfolio.json (Status " + response.status + ")");
+    }
+
+    const data = await response.json();
+    renderPortfolio(data);
+    showMain();
+  } catch (err) {
+    console.warn("Portfolio load error:", err);
+    showError(err.message || "Unable to load portfolio data.");
+  }
+}
+
+function showLoading() {
+  if (loadingState) loadingState.hidden = false;
+  if (errorState) errorState.hidden = true;
+  if (mainContent) mainContent.hidden = true;
+}
+
+function showMain() {
+  if (loadingState) loadingState.hidden = true;
+  if (errorState) errorState.hidden = true;
+  if (mainContent) mainContent.hidden = false;
+  updateActiveNavOnScroll();
+}
+
+function showError(msg) {
+  if (loadingState) loadingState.hidden = true;
+  if (mainContent) mainContent.hidden = true;
+  if (errorState) errorState.hidden = false;
+  if (errorMessage) errorMessage.textContent = msg;
+}
+
+
+
+
+/* =========================================================
+   2. RENDER SECTIONS
+   ========================================================= */
+function renderPortfolio(data) {
+  const info = data.personalInfo || {};
+
+  renderHero(info);
+  renderAbout(info);
+  renderSkills(data.skills || []);
+
+  allProjects = data.projects || [];
+  renderFilterButtons(allProjects);
+  renderProjects();
+
+  renderEducation(data.education || []);
+  renderContact(data.socialLinks || []);
+  renderFooter(info, data.footer || {});
+}
+
+function renderHero(info) {
+  document.title = (info.fullName || "Portfolio") + " | Portfolio";
+
+  const brand = document.getElementById("brand");
+  if (brand) {
+    brand.textContent = info.firstName || info.fullName || "Portfolio";
+    brand.appendChild(makeEl("span", "", "."));
   }
 
-  themeToggle?.addEventListener("click", () => {
-    const isLight = document.body.classList.toggle("light-theme");
-    themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
-    localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
-  });
+  const greeting = document.getElementById("heroGreeting");
+  if (greeting) greeting.textContent = "Hello, I'm";
 
-  // Mobile Menu Toggle
-  const menuToggle = document.getElementById("menu-toggle");
-  const navLinks = document.getElementById("nav-links");
+  const nameEl = document.getElementById("heroName");
+  if (nameEl) nameEl.textContent = info.fullName || "";
 
-  menuToggle?.addEventListener("click", () => {
-    const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!expanded));
-    navLinks?.classList.toggle("open");
-  });
+  const titleEl = document.getElementById("heroTitle");
+  if (titleEl) titleEl.textContent = info.title || "";
 
-  navLinks?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle?.setAttribute("aria-expanded", "false");
+  const taglineEl = document.getElementById("heroTagline");
+  if (taglineEl) taglineEl.textContent = info.tagline || "";
+
+  const profileImg = document.getElementById("profileImage");
+  if (profileImg && info.profileImage) {
+    profileImg.src = info.profileImage;
+    profileImg.alt = info.profileAlt || ("Photo of " + (info.fullName || "Portfolio Owner"));
+  }
+
+  const actions = document.getElementById("heroActions");
+  if (actions) {
+    actions.innerHTML = "";
+
+    if (info.cta && info.cta.label && info.cta.link) {
+      const mainBtn = makeEl("a", "btn", info.cta.label);
+      mainBtn.href = info.cta.link;
+      actions.appendChild(mainBtn);
+    }
+
+    const contactBtn = makeEl("a", "btn btn-outline", "Contact Me");
+    contactBtn.href = "#contact";
+    actions.appendChild(contactBtn);
+  }
+}
+
+function renderAbout(info) {
+  const aboutText = document.getElementById("aboutText");
+  if (aboutText) {
+    aboutText.innerHTML = "";
+    const paragraphs = info.about || [];
+    paragraphs.forEach(function (text) {
+      aboutText.appendChild(makeEl("p", "", text));
     });
-  });
+  }
 
-  // Back to Top
-  document.getElementById("back-to-top")?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  const interestList = document.getElementById("interestList");
+  if (interestList) {
+    interestList.innerHTML = "";
+    const interests = info.interests || [];
+    interests.forEach(function (item) {
+      interestList.appendChild(makeEl("li", "tag", item));
+    });
+  }
+}
 
-  // Fetch Portfolio Data
-  fetch("data/portfolio.json")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} while loading data/portfolio.json`);
+function renderSkills(skills) {
+  const container = document.getElementById("skillsContainer");
+  if (!container) return;
+  container.innerHTML = "";
+
+  skills.forEach(function (group) {
+    const card = makeEl("article", "skill-card");
+    card.appendChild(makeEl("h3", "", group.category || "Skills"));
+
+    const ul = document.createElement("ul");
+    const items = group.items || [];
+    items.forEach(function (skill) {
+      ul.appendChild(makeEl("li", "", skill));
+    });
+
+    card.appendChild(ul);
+    container.appendChild(card);
+  });
+}
+
+function renderFilterButtons(projects) {
+  const container = document.getElementById("projectFilters");
+  if (!container) return;
+  container.innerHTML = "";
+
+  // Collect each unique technology once
+  const techs = ["All"];
+  projects.forEach(function (project) {
+    const list = project.technologies || [];
+    list.forEach(function (tech) {
+      if (!techs.includes(tech)) {
+        techs.push(tech);
       }
-      return response.json();
-    })
-    .then((data) => {
-      renderPortfolio(data);
-      statusBanner?.classList.add("hidden");
-      sections.forEach((sec) => sec.classList.remove("hidden"));
-    })
-    .catch((err) => {
-      console.error("Portfolio load error:", err);
-      if (statusBanner) {
-        statusBanner.textContent = `Error loading portfolio: ${err.message}`;
-        statusBanner.classList.add("error");
-      }
     });
+  });
 
-  function renderPortfolio(data) {
-    const info = data?.personalInfo || {};
+  techs.forEach(function (tech) {
+    const btn = makeEl("button", "filter-btn", tech);
+    btn.type = "button";
+    btn.dataset.filter = tech;
+    btn.setAttribute("aria-pressed", String(tech === activeFilter));
+    container.appendChild(btn);
+  });
+}
 
-    // Hero & Nav
-    const fullName = info.fullName || "Portfolio";
-    document.title = `${fullName} | Portfolio`;
-    setText("nav-brand", fullName);
-    setText("hero-name", fullName);
-    setText("hero-role", info.role || "");
-    setText("hero-tagline", info.tagline || "");
+function renderProjects() {
+  const container = document.getElementById("projectsContainer");
+  if (!container) return;
 
-    const cta = document.getElementById("hero-cta");
-    if (cta) {
-      cta.textContent = info.ctaText || "Explore Projects";
-      cta.href = info.ctaLink || "#projects";
-    }
+  const searchInput = document.getElementById("projectSearch");
+  const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  container.innerHTML = "";
 
-    const profileImg = document.getElementById("profile-image");
-    if (profileImg && info.profileImage) {
-      profileImg.src = info.profileImage;
-      profileImg.alt = info.profileAlt || fullName;
-    }
+  const filtered = allProjects.filter(function (project) {
+    const techs = project.technologies || [];
+    const matchesTech = activeFilter === "All" || techs.includes(activeFilter);
 
-    // About
-    const aboutContainer = document.getElementById("about-content");
-    if (aboutContainer) {
-      const paragraphs = Array.isArray(info.about) ? info.about : [];
-      aboutContainer.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-    }
-
-    // Skills
-    const skillsGrid = document.getElementById("skills-grid");
-    if (skillsGrid && Array.isArray(data?.skills)) {
-      skillsGrid.innerHTML = data.skills
-        .map(
-          (group) => `
-          <article class="card">
-            <h3>${escapeHtml(group.category || "Skills")}</h3>
-            <ul class="tag-list">
-              ${(group.items || []).map((item) => `<li class="tag">${escapeHtml(item)}</li>`).join("")}
-            </ul>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    // Projects & Filters
-    allProjects = Array.isArray(data?.projects) ? data.projects : [];
-    setupCategoryFilters(allProjects);
-    renderProjects();
-
-    document.getElementById("project-search")?.addEventListener("input", (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      renderProjects();
-    });
-
-    // Education
-    const eduList = document.getElementById("education-list");
-    if (eduList && Array.isArray(data?.education)) {
-      eduList.innerHTML = data.education
-        .map(
-          (edu) => `
-          <article class="card">
-            <h3>${escapeHtml(edu.degree || "")}</h3>
-            <p class="muted">${escapeHtml(edu.institution || "")} • ${escapeHtml(edu.location || "")} (${escapeHtml(edu.period || "")})</p>
-            <ul class="bullet-list">
-              ${(edu.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-            </ul>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    // Contact & Footer (supports either info.email or data.contact.email)
-    const email = info.email || data?.contact?.email || "";
-    const emailEl = document.getElementById("contact-email");
-    if (emailEl) {
-      emailEl.textContent = email || "Not provided";
-      emailEl.href = email ? `mailto:${email}` : "#";
-    }
-
-    setText("contact-location", info.location || data?.contact?.location || "");
-    setText("footer-copyright", info.copyright || `© 2026 ${fullName}`);
-
-    const socialContainer = document.getElementById("social-links");
-    if (socialContainer && Array.isArray(data?.socialLinks)) {
-      socialContainer.innerHTML = data.socialLinks
-        .map(
-          (link) => `
-          <a class="btn btn-secondary" href="${escapeHtml(link.url || "#")}" target="_blank" rel="noopener noreferrer">
-            ${escapeHtml(link.platform || "Link")}
-          </a>
-        `
-        )
-        .join("");
-    }
-  }
-
-  function setupCategoryFilters(projects) {
-    const filterContainer = document.getElementById("category-filters");
-    if (!filterContainer) return;
-
-    const categories = ["All", ...new Set(projects.map((p) => p.category).filter(Boolean))];
-    filterContainer.innerHTML = categories
-      .map(
-        (cat) => `
-        <button
-          type="button"
-          class="filter-btn ${cat === activeCategory ? "active" : ""}"
-          data-category="${escapeHtml(cat)}"
-        >
-          ${escapeHtml(cat)}
-        </button>
-      `
-      )
-      .join("");
-
-    filterContainer.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.category || "All";
-        filterContainer.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderProjects();
-      });
-    });
-  }
-
-  function renderProjects() {
-    const projectsGrid = document.getElementById("projects-grid");
-    if (!projectsGrid) return;
-
-    const filtered = allProjects.filter((project) => {
-      const matchesCategory = activeCategory === "All" || project.category === activeCategory;
-      const haystack = [
-        project.title,
-        project.description,
-        project.category,
-        ...(project.technologies || [])
-      ]
+    const combinedText = [
+      project.title || "",
+      project.description || "",
+      techs.join(" ")
+    ]
         .join(" ")
         .toLowerCase();
-      const matchesSearch = !searchQuery || haystack.includes(searchQuery);
-      return matchesCategory && matchesSearch;
-    });
 
-    if (filtered.length === 0) {
-      projectsGrid.innerHTML = `<p class="muted">No matching projects found.</p>`;
-      return;
+    const matchesSearch = combinedText.includes(query);
+    return matchesTech && matchesSearch;
+  });
+
+  filtered.forEach(function (project) {
+    container.appendChild(createProjectCard(project));
+  });
+
+  if (filtered.length === 0) {
+    container.appendChild(makeEl("p", "empty-msg", "No projects match your search."));
+  }
+
+  const countEl = document.getElementById("projectCount");
+  if (countEl) {
+    const word = allProjects.length === 1 ? "project" : "projects";
+    countEl.textContent = "Showing " + filtered.length + " of " + allProjects.length + " " + word;
+  }
+}
+
+function createProjectCard(project) {
+  const card = makeEl("article", "project-card");
+
+  if (project.image) {
+    const img = document.createElement("img");
+    img.src = project.image;
+    img.alt = project.imageAlt || ("Preview of " + (project.title || "project"));
+    img.loading = "lazy";
+    img.width = 640;
+    img.height = 400;
+    img.addEventListener("error", function () {
+      img.style.display = "none";
+    });
+    card.appendChild(img);
+  }
+
+  const body = makeEl("div", "project-body");
+  body.appendChild(makeEl("h3", "", project.title || ""));
+  body.appendChild(makeEl("p", "", project.description || ""));
+
+  const tagList = makeEl("ul", "tag-list");
+  tagList.setAttribute("aria-label", "Technologies used");
+  const techs = project.technologies || [];
+  techs.forEach(function (tech) {
+    tagList.appendChild(makeEl("li", "tag", tech));
+  });
+  body.appendChild(tagList);
+
+  if (project.link && project.link !== "#") {
+    const link = makeEl("a", "project-link", "View project →");
+    link.href = project.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    body.appendChild(link);
+  }
+
+  card.appendChild(body);
+  return card;
+}
+
+function renderEducation(educationList) {
+  const container = document.getElementById("educationContainer");
+  if (!container) return;
+  container.innerHTML = "";
+
+  educationList.forEach(function (edu) {
+    const item = makeEl("li", "timeline-item");
+    const topRow = makeEl("div", "timeline-head");
+
+    topRow.appendChild(makeEl("h3", "", edu.institution || ""));
+    topRow.appendChild(makeEl("span", "timeline-years", edu.years || ""));
+
+    item.appendChild(topRow);
+    if (edu.program) {
+      item.appendChild(makeEl("p", "timeline-program", edu.program));
+    }
+    if (edu.description) {
+      item.appendChild(makeEl("p", "", edu.description));
     }
 
-    projectsGrid.innerHTML = filtered
-      .map(
-        (project) => `
-        <article class="card project-card">
-          ${
-            project.image
-              ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt || project.title || "")}" class="project-img" onerror="this.style.display='none'" />`
-              : ""
-          }
-          <div class="project-meta">
-            <span class="badge">${escapeHtml(project.category || "Project")}</span>
-            <span class="muted">${escapeHtml(project.year || "")}</span>
-          </div>
-          <h3>${escapeHtml(project.title || "")}</h3>
-          <p>${escapeHtml(project.description || "")}</p>
-          <ul class="tag-list">
-            ${(project.technologies || []).map((t) => `<li class="tag">${escapeHtml(t)}</li>`).join("")}
-          </ul>
-          <div class="project-links">
-            ${
-              project.liveUrl && project.liveUrl !== "#"
-                ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live Demo</a>`
-                : ""
-            }
-            ${
-              project.repoUrl && project.repoUrl !== "#"
-                ? `<a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">Source Code</a>`
-                : ""
-            }
-          </div>
-        </article>
-      `
-      )
-      .join("");
+    container.appendChild(item);
+  });
+}
+
+function renderContact(links) {
+  const container = document.getElementById("contactContainer");
+  if (!container) return;
+  container.innerHTML = "";
+
+  links.forEach(function (link) {
+    const item = makeEl("li", "contact-item");
+    const info = makeEl("div", "contact-info");
+
+    info.appendChild(makeEl("strong", "", link.platform || ""));
+
+    const anchor = makeEl("a", "", link.label || link.url || "");
+    anchor.href = link.url || "#";
+    if (link.url && !link.url.startsWith("mailto:")) {
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+    }
+    info.appendChild(anchor);
+    item.appendChild(info);
+
+    if (link.url && link.url.startsWith("mailto:")) {
+      const email = link.url.replace("mailto:", "");
+      const copyBtn = makeEl("button", "copy-btn", "Copy");
+      copyBtn.type = "button";
+      copyBtn.dataset.copy = email;
+      copyBtn.setAttribute("aria-label", "Copy email address " + email);
+      item.appendChild(copyBtn);
+    }
+
+    container.appendChild(item);
+  });
+}
+
+function renderFooter(info, footer) {
+  const ownerName = footer.studentName || info.fullName || "Portfolio";
+  const year = new Date().getFullYear();
+  const copyrightText = footer.copyright || ("© " + year + " " + ownerName + ". All rights reserved.");
+
+  const footerText = document.getElementById("footerText");
+  if (footerText) {
+    footerText.textContent = footer.text || ownerName;
   }
 
-  function setText(id, value) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = value;
+  const copyrightEl = document.getElementById("copyright");
+  if (copyrightEl) {
+    copyrightEl.textContent = copyrightText;
+  }
+}
+
+
+
+
+/*  3. INTERACTIVE FEATURES */
+function setupMobileMenu() {
+  const toggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  if (!toggle || !navLinks) return;
+
+  function setOpen(open) {
+    navLinks.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  toggle.addEventListener("click", function () {
+    const isOpen = navLinks.classList.contains("open");
+    setOpen(!isOpen);
+  });
+
+  navLinks.addEventListener("click", function (event) {
+    if (event.target.matches("a")) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  const icon = btn.querySelector(".theme-icon");
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (icon) {
+      icon.textContent = theme === "dark" ? "☀" : "☾";
+    }
+    btn.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
   }
+
+  let saved = "dark";
+  try {
+    saved = localStorage.getItem("theme") || "dark";
+  } catch (err) {
+    saved = "dark";
+  }
+  setTheme(saved);
+
+  btn.addEventListener("click", function () {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch (err) {
+      // Ignore storage errors
+    }
+  });
+}
+
+function setupFiltersAndSearch() {
+  const filtersBox = document.getElementById("projectFilters");
+  if (filtersBox) {
+    filtersBox.addEventListener("click", function (event) {
+      const clicked = event.target.closest(".filter-btn");
+      if (!clicked) return;
+
+      activeFilter = clicked.dataset.filter;
+      const allBtns = document.querySelectorAll(".filter-btn");
+      allBtns.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn === clicked));
+      });
+      renderProjects();
+    });
+  }
+
+  const searchInput = document.getElementById("projectSearch");
+  if (searchInput) {
+    searchInput.addEventListener("input", renderProjects);
+  }
+}
+
+function setupBackToTop() {
+  const btn = document.getElementById("backToTop");
+  if (!btn) return;
+
+  window.addEventListener(
+      "scroll",
+      function () {
+        btn.hidden = window.scrollY < 400;
+      },
+      { passive: true }
+  );
+
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const brand = document.getElementById("brand");
+    if (brand) brand.focus();
+  });
+}
+
+let observer = null;
+function updateActiveNavOnScroll() {
+  if (observer) {
+    observer.disconnect();
+  }
+
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("main section[id]");
+
+  observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+
+          navLinks.forEach(function (link) {
+            const isMatch = link.getAttribute("href") === "#" + id;
+            link.classList.toggle("active", isMatch);
+            if (isMatch) {
+              link.setAttribute("aria-current", "true");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+  );
+
+  sections.forEach(function (sec) {
+    observer.observe(sec);
+  });
+}
+
+function setupCopyEmail() {
+  const toast = document.getElementById("toast");
+  const contactBox = document.getElementById("contactContainer");
+  let timer = null;
+
+  function showToast(text) {
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2200);
+  }
+
+  if (contactBox) {
+    contactBox.addEventListener("click", async function (event) {
+      const copyBtn = event.target.closest(".copy-btn");
+      if (!copyBtn) return;
+
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.copy);
+        showToast("Email copied!");
+      } catch (err) {
+        showToast("Could not copy email.");
+      }
+    });
+  }
+}
+
+
+
+
+/* 4. START WHEN PAGE IS READY*/
+document.addEventListener("DOMContentLoaded", function () {
+  setupMobileMenu();
+  setupThemeToggle();
+  setupFiltersAndSearch();
+  setupBackToTop();
+  setupCopyEmail();
+
+  const retryBtn = document.getElementById("retryBtn");
+  if (retryBtn) {
+    retryBtn.addEventListener("click", loadPortfolio);
+  }
+
+  loadPortfolio();
 });

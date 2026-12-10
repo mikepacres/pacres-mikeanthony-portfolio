@@ -1,95 +1,117 @@
 {
   "personalInfo": {
-    "fullName": "MIKE ANTHONY B. PACRES",
-    "role": "BSIT Student",
-    "tagline": "Blending traditional keyframe motion, visual storytelling, and clean front-end engineering.",
+    "firstName": "Mike",
+    "fullName": "Mike Anthony B. Pacres",
+    "school": "Caraga State University",
+    "title": "BSIT Student",
+    "tagline": "BSIT Student & Traditional Artist — combining structured software development with fine visual craftsmanship.",
     "profileImage": "images/profile.jpg",
-    "profileAlt": "Portrait of Mike Anthony B. Pacres",
-    "ctaText": "Explore Projects",
-    "ctaLink": "#projects",
-   "about": [
-      "I am a Bachelor of Science in Information Technology student at Caraga State University Main Campus who enjoys building practical, clean, and user-friendly digital solutions.",
-      "Outside of regular coursework, I spend time exploring front-end web layouts, organizing databases, and practicing network setups while learning how different technical pieces connect in real-world projects.",
-      "My goal is to keep sharpening my development and problem-solving skills so I can build reliable web applications and grow into a well-rounded IT professional."
+    "profileAlt": "Photo of Mike Anthony B. Pacres",
+    "cta": {
+      "link": "#projects"
+    },
+
+
+
+
+    "about": [
+      "I am Mike Anthony B. Pacres, a BSIT student at Caraga State University who enjoys combining visual art with practical web development.",
+      "I have a strong background and interest in drawing, painting, and digital art alongside building clean websites and interactive JavaScript applications.",
+      "My goal is to keep growing both my creative art skills and my technical software skills so I can build thoughtful digital projects and pursue my creative career."
     ],
-    
-    "email": "mikepacres2007@gmail.com",
-    "location": "Butuan City, Agusan del Norte, Philippines",
-    "copyright": "© 2026 Mike Anthony B. Pacres. All rights reserved."
+
+
+
+
+    "interests": [
+      "Hyper Realism Art",
+      "Painting",
+      "Web Development",
+      "Digital Art"
+    ]
   },
 
 
-  
-  "socialLinks": [
-    {
-      "platform": "GitHub",
-      "url": "https://github.com/mikepacres"
-    },
-    {
-      "platform": "Live Portfolio",
-      "url": "https://mikepacres.github.io/pacres-mikeanthony-portfolio/"
-    }
-  ],
 
 
-  
   "skills": [
     {
-      "category": "Web Development",
-      "items": ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP 8 & PDO", "REST APIs", "JSON"]
-    },
-    {
-      "category": "Databases & Networking",
-      "items": ["PostgreSQL", "MySQL", "Cisco Packet Tracer", "Static & OSPF Routing", "VLANs & DHCP"]
-    },
-    {
-      "category": "Visual Arts",
-      "items": ["Charcoal Portraiture"]
-    },
-    {
-      "category": "Tools & Workflow",
-      "items": ["Git & GitHub", "JetBrains WebStorm", "DataGrip", "pgAdmin 4"]
+      "category": "Core Skills",
+      "items": [
+        "Hyper realism Art",
+        "Painting",
+        "Web development",
+        "Digital art"
+      ]
     }
   ],
 
 
-  
-"projects": [
+
+
+  "projects": [
     {
-      "title": "Interactive Web Calculator",
-      "description": "A clean, responsive calculator built with HTML, CSS, and JavaScript that handles basic arithmetic, clear/reset states, and everyday calculation tasks smoothly.",
-      "technologies": ["HTML5", "CSS3", "JavaScript"],
-      "image": "images/project-calculator.jpg",
-      "imageAlt": "Interface of the Interactive Web Calculator project",
+      "title": "Calculator",
+      "description": "A clean and easy-to-use calculator web project that performs everyday arithmetic with clear input and reset controls.",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "image": "images/project1.jpg",
+      "imageAlt": "Screenshot of the Calculator project",
       "link": "#"
     },
     {
-      "title": "Responsive Navigation Bar",
-      "description": "A flexible navigation header designed with semantic markup, clean styling, and a mobile toggle menu so users can move between sections easily across screen sizes.",
-      "technologies": ["HTML5", "CSS3", "JavaScript"],
-      "image": "images/project-navbar.jpg",
-      "imageAlt": "Responsive Navigation Bar layout on desktop and mobile views",
+      "title": "Student Records Management Using JavaScript",
+      "description": "A beginner-friendly student records management app built with JavaScript to add, view, search, and manage student information.",
+      "technologies": ["JavaScript", "HTML", "CSS"],
+      "image": "images/project2.jpg",
+      "imageAlt": "Screenshot of Student Records Management Using JavaScript",
       "link": "#"
     },
     {
-      "title": "JSON-Driven Personal Portfolio Website",
-      "description": "A multi-section portfolio website that loads profile, skills, project, and education data from portfolio.json with live search, technology filters, and theme switching.",
-      "technologies": ["HTML5", "CSS3", "JavaScript", "JSON"],
-      "image": "images/project-portfolio.jpg",
-      "imageAlt": "Screenshot of the JSON-Driven Personal Portfolio Website",
+      "title": "Personal E portfolio",
+      "description": "A personal e-portfolio website loaded from JSON data to showcase my background, skills, projects, education, and contact links.",
+      "technologies": ["HTML", "CSS", "JavaScript", "JSON"],
+      "image": "images/project3.jpg",
+      "imageAlt": "Screenshot of Personal E portfolio",
       "link": "#"
     }
   ],
 
-  
- "education": [
+
+
+
+
+  "education": [
     {
       "institution": "Caraga State University",
       "years": "2025 - Present",
       "program": "Bachelor of Science in Information Technology",
-      "description": "Studying core computing subjects, web fundamentals, and structured problem-solving at Caraga State University while building hands-on projects."
+      "description": "Pursuing a BSIT degree at Caraga State University while building foundational web development projects and practicing visual arts."
     }
   ],
+
+
+
+
+  "socialLinks": [
+    {
+      "platform": "Gmail",
+      "label": "mikepacres2007@gmail.com",
+      "url": "mailto:mikepacres2007@gmail.com",
+      "icon": "email"
+    },
+    {
+      "platform": "Facebook",
+      "label": "facebook.com/mikepacres",
+      "url": "https://facebook.com",
+      "icon": "facebook"
     }
-  ]
+  ],
+
+
+
+
+  "footer": {
+    "studentName": "Mike Anthony B. Pacres",
+    "copyright": "© 2026 Mike Anthony B. Pacres. All rights reserved."
+  }
 }

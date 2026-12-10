@@ -9,6 +9,7 @@
   --error: #f87171;
 }
 
+[data-theme="light"],
 body.light-theme {
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -153,6 +154,16 @@ img {
   gap: 2rem;
 }
 
+/* Adds breathing room between the tagline and the Contact Me button */
+#heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  align-items: center;
+}
+
 .hero-content {
   min-width: 0;
 }
@@ -204,9 +215,43 @@ img {
   gap: 1.25rem;
 }
 
-.skills-grid,
-.projects-grid {
+/* ---------- Attractive Skills Section ---------- */
+#skillsContainer {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 0.75rem;
+  padding: 1.35rem;
+}
+
+.skill-card h3 {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+.skill-card ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-card li {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
 }
 
 .card,

@@ -306,4 +306,214 @@ function renderContact(links) {
 
     if (link.url && link.url.startsWith("mailto:")) {
       const email = link.url.replace("mailto:", "");
-      const copyBtn = makeEl("button", "copy-btn
+      const copyBtn = makeEl("button", "copy-btn", "Copy");
+      copyBtn.type = "button";
+      copyBtn.dataset.copy = email;
+      copyBtn.setAttribute("aria-label", "Copy email address " + email);
+      item.appendChild(copyBtn);
+    }
+
+    container.appendChild(item);
+  });
+}
+
+function renderFooter(info, footer) {
+  const ownerName = footer.studentName || info.fullName || "Portfolio";
+  const year = new Date().getFullYear();
+  const copyrightText = footer.copyright || ("© " + year + " " + ownerName + ". All rights reserved.");
+
+  const footerText = document.getElementById("footerText");
+  if (footerText) {
+    footerText.textContent = footer.text || ownerName;
+  }
+
+  const copyrightEl = document.getElementById("copyright");
+  if (copyrightEl) {
+    copyrightEl.textContent = copyrightText;
+  }
+}
+
+function setupMobileMenu() {
+  const toggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  if (!toggle || !navLinks) return;
+
+  function setOpen(open) {
+    navLinks.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    const isOpen = navLinks.classList.contains("open");
+    setOpen(!isOpen);
+  });
+
+  navLinks.addEventListener("click", function (event) {
+    if (event.target.matches("a")) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  const icon = btn.querySelector(".theme-icon");
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (icon) {
+      icon.textContent = theme === "dark" ? "☀" : "☾";
+    }
+    btn.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+
+  let saved = "dark";
+  try {
+    saved = localStorage.getItem("theme") || "dark";
+  } catch (err) {
+    saved = "dark";
+  }
+  setTheme(saved);
+
+  btn.addEventListener("click", function () {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch (err) {
+    }
+  });
+}
+
+function setupFiltersAndSearch() {
+  const filtersBox = document.getElementById("projectFilters");
+  if (filtersBox) {
+    filtersBox.addEventListener("click", function (event) {
+      const clicked = event.target.closest(".filter-btn");
+      if (!clicked) return;
+
+      activeFilter = clicked.dataset.filter;
+      const allBtns = document.querySelectorAll(".filter-btn");
+      allBtns.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn === clicked));
+      });
+      renderProjects();
+    });
+  }
+
+  const searchInput = document.getElementById("projectSearch");
+  if (searchInput) {
+    searchInput.addEventListener("input", renderProjects);
+  }
+}
+
+function setupBackToTop() {
+  const btn = document.getElementById("backToTop");
+  if (!btn) return;
+
+  window.addEventListener(
+      "scroll",
+      function () {
+        btn.hidden = window.scrollY < 400;
+      },
+      { passive: true }
+  );
+
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const brand = document.getElementById("brand");
+    if (brand) brand.focus();
+  });
+}
+
+let observer = null;
+function updateActiveNavOnScroll() {
+  if (observer) {
+    observer.disconnect();
+  }
+
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("main section[id]");
+
+  observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+
+          navLinks.forEach(function (link) {
+            const isMatch = link.getAttribute("href") === "#" + id;
+            link.classList.toggle("active", isMatch);
+            if (isMatch) {
+              link.setAttribute("aria-current", "true");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+  );
+
+  sections.forEach(function (sec) {
+    observer.observe(sec);
+  });
+}
+
+function setupCopyEmail() {
+  const toast = document.getElementById("toast");
+  const contactBox = document.getElementById("contactContainer");
+  let timer = null;
+
+  function showToast(text) {
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2200);
+  }
+
+  if (contactBox) {
+    contactBox.addEventListener("click", async function (event) {
+      const copyBtn = event.target.closest(".copy-btn");
+      if (!copyBtn) return;
+
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.copy);
+        showToast("Email copied!");
+      } catch (err) {
+        showToast("Could not copy email.");
+      }
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  setupMobileMenu();
+  setupThemeToggle();
+  setupFiltersAndSearch();
+  setupBackToTop();
+  setupCopyEmail();
+
+  const retryBtn = document.getElementById("retryBtn");
+  if (retryBtn) {
+    retryBtn.addEventListener("click", loadPortfolio);
+  }
+
+  loadPortfolio();
+});

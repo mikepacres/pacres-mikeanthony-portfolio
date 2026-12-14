@@ -1,13 +1,20 @@
+/* 1. Load data from data/portfolio.json
+   2. Display each section on the page
+   3. Handle buttons, search, filters, and theme switching */
+
 const DATA_URL = "data/portfolio.json";
 
+// Main page areas
 const loadingState = document.getElementById("loadingState");
 const errorState = document.getElementById("errorState");
 const errorMessage = document.getElementById("errorMessage");
 const mainContent = document.getElementById("main");
 
+// Saved projects list and active filter button
 let allProjects = [];
 let activeFilter = "All";
 
+// Helper function to create an HTML element with optional class and text
 function makeEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) {
@@ -19,6 +26,7 @@ function makeEl(tag, className, text) {
   return el;
 }
 
+/*  1. FETCH PORTFOLIO DATA */
 async function loadPortfolio() {
   showLoading();
 
@@ -58,6 +66,12 @@ function showError(msg) {
   if (errorMessage) errorMessage.textContent = msg;
 }
 
+
+
+
+/* =========================================================
+   2. RENDER SECTIONS
+   ========================================================= */
 function renderPortfolio(data) {
   const info = data.personalInfo || {};
 
@@ -72,6 +86,8 @@ function renderPortfolio(data) {
   renderEducation(data.education || []);
   renderContact(data.socialLinks || []);
   renderFooter(info, data.footer || {});
+
+
 }
 
 function renderHero(info) {
@@ -162,6 +178,7 @@ function renderFilterButtons(projects) {
   if (!container) return;
   container.innerHTML = "";
 
+  // Collect each unique technology once
   const techs = ["All"];
   projects.forEach(function (project) {
     const list = project.technologies || [];
@@ -333,6 +350,10 @@ function renderFooter(info, footer) {
   }
 }
 
+
+
+
+/*  3. INTERACTIVE FEATURES */
 function setupMobileMenu() {
   const toggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
@@ -394,6 +415,7 @@ function setupThemeToggle() {
     try {
       localStorage.setItem("theme", next);
     } catch (err) {
+      // Ignore storage errors
     }
   });
 }
@@ -503,6 +525,10 @@ function setupCopyEmail() {
   }
 }
 
+
+
+
+/* 4. START WHEN PAGE IS READY*/
 document.addEventListener("DOMContentLoaded", function () {
   setupMobileMenu();
   setupThemeToggle();

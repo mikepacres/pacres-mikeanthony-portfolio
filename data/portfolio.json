@@ -3,7 +3,6 @@
     "firstName": "Mike",
     "fullName": "Mike Anthony B. Pacres",
     "school": "Caraga State University",
-    "title": "BSIT Student",
     "tagline": "BSIT Student & Traditional Artist — combining structured software development with fine visual craftsmanship.",
     "profileImage": "images/profile.jpg",
     "profileAlt": "Photo of Mike Anthony B. Pacres",
@@ -86,6 +85,20 @@
       "years": "2025 - Present",
       "program": "Bachelor of Science in Information Technology",
       "description": "Pursuing a BSIT degree at Caraga State University while building foundational web development projects and practicing visual arts."
+    },
+    {
+      "institution": "Senior Highschool in Carmen Agusan del Norte",
+      "years": "2023-2024",
+      "program": "Science Technology Engineering and Mathematics",
+      "discription": "Outstanding Performance in Arts and Artist of The Year"
+    },
+    {
+      "institution": "Carmen National Highschool",
+      "years": "2022-2023"
+    },
+    {
+      "institution": "Rojales Elementary School",
+      "years": "2018-2019"
     }
   ],
 
@@ -104,6 +117,12 @@
       "label": "facebook.com/mikepacres",
       "url": "https://facebook.com",
       "icon": "facebook"
+    },
+    {
+      "platform": "Github",
+      "label": "https://github.com/mikepacres/pacres-mikeanthony-portfolio.git",
+      "url": "https://github.com/mikepacres/pacres-mikeanthony-portfolio.git",
+      "icon": "github"
     }
   ],
 

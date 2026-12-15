@@ -3,25 +3,19 @@
     "firstName": "Mike",
     "fullName": "Mike Anthony B. Pacres",
     "school": "Caraga State University",
-    "tagline": "BSIT Student & Traditional Artist — combining structured software development with fine visual craftsmanship.",
+    "title": "BSIT Student & Traditional Artist",
+    "tagline": "Combining structured software development with fine visual craftsmanship.",
     "profileImage": "images/profile.jpg",
     "profileAlt": "Photo of Mike Anthony B. Pacres",
     "cta": {
+      "label": "View My Projects",
       "link": "#projects"
     },
-
-
-
-
     "about": [
       "I am Mike Anthony B. Pacres, a BSIT student at Caraga State University who enjoys combining visual art with practical web development.",
       "I have a strong background and interest in drawing, painting, and digital art alongside building clean websites and interactive JavaScript applications.",
       "My goal is to keep growing both my creative art skills and my technical software skills so I can build thoughtful digital projects and pursue my creative career."
     ],
-
-
-
-
     "interests": [
       "Hyper Realism Art",
       "Painting",
@@ -29,10 +23,6 @@
       "Digital Art"
     ]
   },
-
-
-
-
   "skills": [
     {
       "category": "Core Skills",
@@ -44,15 +34,15 @@
       ]
     }
   ],
-
-
-
-
   "projects": [
     {
       "title": "Calculator",
       "description": "A clean and easy-to-use calculator web project that performs everyday arithmetic with clear input and reset controls.",
-      "technologies": ["HTML", "CSS", "JavaScript"],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
       "image": "images/project1.jpg",
       "imageAlt": "Screenshot of the Calculator project",
       "link": "#"
@@ -60,25 +50,29 @@
     {
       "title": "Student Records Management Using JavaScript",
       "description": "A beginner-friendly student records management app built with JavaScript to add, view, search, and manage student information.",
-      "technologies": ["JavaScript", "HTML", "CSS"],
+      "technologies": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
       "image": "images/project2.jpg",
       "imageAlt": "Screenshot of Student Records Management Using JavaScript",
       "link": "#"
     },
     {
-      "title": "Personal E portfolio",
+      "title": "Personal E-portfolio",
       "description": "A personal e-portfolio website loaded from JSON data to showcase my background, skills, projects, education, and contact links.",
-      "technologies": ["HTML", "CSS", "JavaScript", "JSON"],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "JSON"
+      ],
       "image": "images/project3.jpg",
-      "imageAlt": "Screenshot of Personal E portfolio",
+      "imageAlt": "Screenshot of Personal E-portfolio",
       "link": "#"
     }
   ],
-
-
-
-
-
   "education": [
     {
       "institution": "Caraga State University",
@@ -87,48 +81,37 @@
       "description": "Pursuing a BSIT degree at Caraga State University while building foundational web development projects and practicing visual arts."
     },
     {
-      "institution": "Senior Highschool in Carmen Agusan del Norte",
-      "years": "2023-2024",
-      "program": "Science Technology Engineering and Mathematics",
-      "discription": "Outstanding Performance in Arts and Artist of The Year"
+      "institution": "Senior High School in Carmen, Agusan del Norte",
+      "years": "2023 - 2024",
+      "program": "Science, Technology, Engineering and Mathematics (STEM)",
+      "description": "Outstanding Performance in Arts and Artist of the Year"
     },
     {
-      "institution": "Carmen National Highschool",
-      "years": "2022-2023"
+      "institution": "Carmen National High School",
+      "years": "2022 - 2023"
     },
     {
       "institution": "Rojales Elementary School",
-      "years": "2018-2019"
+      "years": "2018 - 2019"
     }
   ],
-
-
-
-
   "socialLinks": [
     {
       "platform": "Gmail",
       "label": "mikepacres2007@gmail.com",
-      "url": "mailto:mikepacres2007@gmail.com",
-      "icon": "email"
+      "url": "mailto:mikepacres2007@gmail.com"
     },
     {
       "platform": "Facebook",
       "label": "facebook.com/mikepacres",
-      "url": "https://facebook.com",
-      "icon": "facebook"
+      "url": "https://facebook.com"
     },
     {
-      "platform": "Github",
-      "label": "https://github.com/mikepacres/pacres-mikeanthony-portfolio.git",
-      "url": "https://github.com/mikepacres/pacres-mikeanthony-portfolio.git",
-      "icon": "github"
+      "platform": "GitHub",
+      "label": "github.com/mikepacres/pacres-mikeanthony-portfolio",
+      "url": "https://github.com/mikepacres/pacres-mikeanthony-portfolio.git"
     }
   ],
-
-
-
-
   "footer": {
     "studentName": "Mike Anthony B. Pacres",
     "copyright": "© 2026 Mike Anthony B. Pacres. All rights reserved."

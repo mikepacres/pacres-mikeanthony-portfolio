@@ -4,15 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio</title>
+
+  <!-- Link to the stylesheet (all the colors, spacing, and layout) -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
-<!-- Top Navigation Bar -->
+
+<!-- =====================================================
+     HEADER: top navigation bar (stays visible when scrolling)
+     ===================================================== -->
 <header class="site-header">
   <nav class="navbar container" aria-label="Primary Navigation">
+
+    <!-- Logo / name (JS fills in the real name from portfolio.json) -->
     <a href="#home" class="brand" id="brand">Portfolio</a>
 
-    <!-- Mobile Menu Button -->
+    <!-- Menu button (only visible on phones) -->
     <button
             type="button"
             class="menu-toggle"
@@ -24,7 +32,7 @@
       Menu
     </button>
 
-    <!-- Navigation Links & Theme Switcher -->
+    <!-- Navigation links + theme (dark/light) button -->
     <ul class="nav-links" id="navLinks">
       <li><a href="#home" class="nav-link">Home</a></li>
       <li><a href="#about" class="nav-link">About</a></li>
@@ -46,7 +54,10 @@
   </nav>
 </header>
 
-<!-- Loading & Error States while fetching portfolio.json -->
+
+<!-- =====================================================
+     STATUS MESSAGES: shown while loading or if loading fails
+     ===================================================== -->
 <div id="loadingState" class="container status-message" role="status">
   Loading portfolio data...
 </div>
@@ -56,19 +67,25 @@
   <button type="button" class="btn" id="retryBtn">Retry</button>
 </div>
 
-<!-- Main Content (populated dynamically by js/script.js) -->
+
+<!-- =====================================================
+     MAIN CONTENT: filled in by js/script.js using the data
+     from data/portfolio.json
+     ===================================================== -->
 <main id="main" hidden>
-  <!-- Hero / Intro -->
+
+  <!-- HOME / HERO: first thing visitors see -->
   <section id="home" class="hero section container">
     <div class="hero-content">
-      <p id="heroGreeting"></p>
+      <p id="heroGreeting" class="hero-greeting"></p>
       <h1 id="heroName"></h1>
-      <p id="heroTitle"></p>
-      <p id="heroTagline"></p>
-      <div id="heroActions"></div>
+      <p id="heroTitle" class="hero-role"></p>
+      <p id="heroTagline" class="hero-tagline"></p>
+      <div id="heroActions" class="hero-actions"></div>
     </div>
 
     <div class="hero-media">
+      <!-- If the image file is missing, the image hides itself -->
       <img
               id="profileImage"
               src="images/profile.jpg"
@@ -78,20 +95,20 @@
     </div>
   </section>
 
-  <!-- About Me -->
+  <!-- ABOUT ME -->
   <section id="about" class="section container">
     <h2 class="section-title">About Me</h2>
-    <div id="aboutText"></div>
+    <div id="aboutText" class="about-text"></div>
     <ul id="interestList" class="tag-list" aria-label="Interests"></ul>
   </section>
 
-  <!-- Skills -->
+  <!-- SKILLS -->
   <section id="skills" class="section container">
     <h2 class="section-title">Skills</h2>
     <div id="skillsContainer"></div>
   </section>
 
-  <!-- Projects with Search & Filter -->
+  <!-- PROJECTS (with search box and filter buttons) -->
   <section id="projects" class="section container">
     <h2 class="section-title">Projects</h2>
 
@@ -99,35 +116,41 @@
       <input
               type="search"
               id="projectSearch"
+              class="search-input"
               placeholder="Search projects or skills..."
               aria-label="Search projects"
       />
+      <!-- Filter buttons (All, HTML, CSS...) are created by JS -->
       <div
               id="projectFilters"
+              class="filter-group"
               role="group"
               aria-label="Filter projects by technology"
       ></div>
     </div>
 
-    <p id="projectCount"></p>
-    <div id="projectsContainer"></div>
+    <p id="projectCount" class="muted"></p>
+    <div id="projectsContainer" class="projects-grid"></div>
   </section>
 
-  <!-- Education -->
+  <!-- EDUCATION -->
   <section id="education" class="section container">
     <h2 class="section-title">Education</h2>
-    <ul id="educationContainer">
-    </ul>
+    <ul id="educationContainer"></ul>
   </section>
 
-  <!-- Contact -->
+  <!-- CONTACT -->
   <section id="contact" class="section container">
-    <h2 class="section-title">Contacts</h2>
+    <h2 class="section-title">Contact</h2>
     <ul id="contactContainer"></ul>
   </section>
+
 </main>
 
-<!-- Footer -->
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
 <footer class="site-footer">
   <div class="container footer-inner">
     <p id="footerText"></p>
@@ -138,10 +161,10 @@
   </div>
 </footer>
 
-<!-- Copy Notification Toast -->
+<!-- Small popup message (used when you copy the email) -->
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- Portfolio Script -->
+<!-- The JavaScript file goes LAST so the page is ready before it runs -->
 <script src="js/script.js"></script>
 </body>
 </html>
